@@ -10,10 +10,18 @@ npm install
 npm run dev
 ```
 
-## Branches
+## Moving between steps
 
-- `main`: the starting point. A working app with no tests.
-- `solution`: one commit per lesson step (`step-1` to `step-7`). Check out a commit to see the code at that point.
+All steps are on `main`, one commit per step, oldest first. Forking copies them.
+
+```bash
+git log --oneline            # list the steps
+git checkout ':/^step-3'     # jump to step 3 (detached HEAD, that is fine)
+git checkout ':/^step-4'     # next step
+git switch main              # back to the last commit
+```
+
+After each jump, the files on disk are the code of that step. Run `npm install` once, then `npm run dev` or `npm test`.
 
 ## Steps
 
